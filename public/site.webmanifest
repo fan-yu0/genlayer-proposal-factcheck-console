@@ -1,0 +1,15 @@
+{
+  "name": "DAO Proposal Fact-Check Console",
+  "short_name": "Proposal Facts",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#12223b",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
