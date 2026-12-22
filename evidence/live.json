@@ -1,0 +1,72 @@
+{
+  "source_version": "proposal-factcheck-v1",
+  "network": "GenLayer StudioNet",
+  "deployer": "0x342f984B1bd2583d09a1a6bD9fD4E5e5Eaa43374",
+  "contract": "0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E",
+  "deploy_tx": "0x95085f693024c0aba928e78bedeac1a59e70942557534a432b32b1b9bd31bef7",
+  "sample": {
+    "proposal_id": "prop-sample-002",
+    "proposal_url": "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/proposal.md",
+    "evidence_urls": [
+      "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-1.md",
+      "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-2.md",
+      "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-3.md"
+    ],
+    "register_tx": "0x6223f9901c76322cd21bb08939ce35b951286c93f7ed2dea7b7002c0e8b26533",
+    "claim_txs": [
+      "0xfbe4b689f914d1fc8647f5f80746bf5ed2a2d48a31087629e5c94fc464290f79",
+      "0x2f381ef7f4adfe6531d70f98512b473578ecbd17586cbf28b5fb0f268215ca5c",
+      "0x46418dcc913c3b783209da1479dcd05e1518f9b8d855f11a464c2d1b6f5df62b"
+    ],
+    "verify_tx": "0xd5d9e5a54fce973d537a15ca880c758b5e46505b41695bb8b0bedddacda85969"
+  },
+  "proposal": {
+    "author": "0x342f984B1bd2583d09a1a6bD9fD4E5e5Eaa43374",
+    "claim_count": 3,
+    "claims": [
+      {
+        "bit": 1,
+        "claim_no": 1,
+        "evidence_url": "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-1.md",
+        "outcome": 1,
+        "outcome_name": "supported",
+        "text": "The team published an open-source repository and a live public dashboard for the index in Q4 2026."
+      },
+      {
+        "bit": 2,
+        "claim_no": 2,
+        "evidence_url": "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-2.md",
+        "outcome": 1,
+        "outcome_name": "supported",
+        "text": "An independent security review was completed and published before mainnet data was connected."
+      },
+      {
+        "bit": 4,
+        "claim_no": 3,
+        "evidence_url": "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/evidence-3.md",
+        "outcome": 1,
+        "outcome_name": "supported",
+        "text": "A Q4 2026 transparency report lists the treasury address and actual spend breakdown."
+      }
+    ],
+    "consistency": "consistent",
+    "contradicted": [],
+    "contradicted_mask": 0,
+    "insufficient": [],
+    "insufficient_mask": 0,
+    "proposal_id": "prop-sample-002",
+    "proposal_url": "https://raw.githubusercontent.com/Fan-Yu0/genlayer-proposal-factcheck-console/main/examples/proposal.md",
+    "reasoning": "every claim is supported by the linked evidence; All three claims are directly supported by the respective evidence files. Evidence 1 confirms the open-source repository and live dashboard published in Q4 2026. Evidence 2 confirms the independent security review by Harbor Audit completed and published prior to mainnet connection. Evidence 3 confirms the Q4 2026 transparency report containing the treasury address and spend breakdown.",
+    "round": 1,
+    "state": 1,
+    "supported": [
+      "claim_1",
+      "claim_2",
+      "claim_3"
+    ],
+    "supported_mask": 7,
+    "title": "Renew OpenGov Data Index for Q1 2027",
+    "verdict": 1
+  },
+  "is_proposal_verified": true
+}

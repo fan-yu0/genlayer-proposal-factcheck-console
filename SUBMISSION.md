@@ -1,8 +1,4 @@
-# Portal submission draft
-
-> **Publication placeholders:** root will create the GitHub repository, deploy
-> the contract, publish the site, seed the live sample, and replace every
-> `REPLACE_WITH_...` value below before submitting to Portal.
+# Portal submission
 
 ## Category
 
@@ -40,12 +36,12 @@ StudioNet switch/add, fee estimation, signing, finalization, execution checks,
 fresh reads, proposal registration, claim submission, permissionless
 verification, withdrawal, and read-only sample inspection without a wallet.
 The repository includes 36 direct-mode contract tests, 25 frontend tests,
-sample proposal/evidence markdown, and deployment placeholders.
+sample proposal/evidence markdown, and a GitHub Pages deployment.
 
 ## Usage step 1
 
-Open the published console and inspect `prop-sample-001` without connecting a
-wallet. The bundled preview or live sample shows VERIFIED,
+Open the published console and inspect `prop-sample-002` without connecting a
+wallet. The live sample shows VERIFIED,
 `supported_mask = 7`, `contradicted_mask = 0`, `insufficient_mask = 0`, and
 `is_proposal_verified = true`.
 
@@ -59,12 +55,12 @@ fail-closed masks and reasoning.
 
 ## Links
 
-- Website: `https://REPLACE_WITH_GITHUB_OWNER.github.io/genlayer-proposal-factcheck-console/`
-- Repository: `https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console`
-- Contract: `https://explorer-studio.genlayer.com/address/REPLACE_WITH_CONTRACT_ADDRESS`
-- Contract source: `https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console/blob/main/contracts/proposal_factcheck_console.py`
-- Contract tests: `https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console/tree/main/tests/direct`
-- Required evidence: `https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console`
+- Website: https://fan-yu0.github.io/genlayer-proposal-factcheck-console/
+- Repository: https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console
+- Contract: https://explorer-studio.genlayer.com/address/0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E
+- Contract source: https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console/blob/main/contracts/proposal_factcheck_console.py
+- Contract tests: https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console/tree/main/tests/direct
+- Required evidence: https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console
 
 ## Submission status
 
@@ -73,5 +69,9 @@ fail-closed masks and reasoning.
   validation passed (10 methods: 6 view, 4 write).
 - `npm run check` -> Oxlint clean, 25 frontend tests passed, production build
   successful.
-- Deployment, live sample transactions, and Portal submission are pending root
-  publication.
+- StudioNet deploy transaction:
+  `0x95085f693024c0aba928e78bedeac1a59e70942557534a432b32b1b9bd31bef7`.
+- Live sample `prop-sample-002` finalized on 2026-12-22: `VERIFIED`,
+  `supported_mask = 7`, `contradicted_mask = 0`, `insufficient_mask = 0`,
+  `consistency = consistent`, and `is_proposal_verified = true`. Hashes and
+  reads are in `evidence/live.json`.

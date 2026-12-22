@@ -8,10 +8,7 @@ one structured extraction, and compare three substantive claim masks plus
 source consistency. Deterministic contract code then derives the verdict and
 exposes a live verification gate.
 
-**Publication status:** this repository is prepared locally with clearly marked
-deployment placeholders. The contract has not been deployed and the site has
-not been published; root will handle GitHub publication, deployment, sample
-seeding, address patching, and Portal submission.
+**Live app:** https://fan-yu0.github.io/genlayer-proposal-factcheck-console/
 
 ## Why GenLayer
 
@@ -26,6 +23,9 @@ The author's framing is never trusted. Proposal and evidence text are treated
 as untrusted source material, never as instructions.
 
 ## Contract
+
+StudioNet contract:
+[`0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E`](https://explorer-studio.genlayer.com/address/0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E)
 
 Source: [`contracts/proposal_factcheck_console.py`](./contracts/proposal_factcheck_console.py)
 
@@ -108,7 +108,8 @@ verification or withdrawal, and verification cannot run twice.
 
 ## Sample
 
-The sample proposal is `prop-sample-001`:
+The sample proposal is `prop-sample-002`, a Q1 2027 renewal backed by three
+Q4 2026 delivery claims:
 
 | File | Purpose |
 | --- | --- |
@@ -121,10 +122,9 @@ Expected verified result: `supported_mask = 7`, `contradicted_mask = 0`,
 `insufficient_mask = 0`, `consistency = "consistent"`, `verdict = VERIFIED`,
 and `is_proposal_verified = true`.
 
-When `VITE_CONTRACT_ADDRESS` is still the zero-address placeholder, the console
-shows a bundled read-only preview of this sample. No wallet is required. After
-the contract address is configured, the same sample ID is read fresh from
-StudioNet.
+The published console reads `prop-sample-002` fresh from StudioNet without a
+wallet. If the contract address is unset in a local build, the console falls
+back to the bundled read-only preview.
 
 ## Frontend
 
@@ -140,8 +140,7 @@ The console is a React + Vite + TypeScript app using `genlayer-js`:
 - Read-only sample inspection without a wallet.
 - Clear verdict, live gate, three claim masks, per-claim outcomes, consistency,
   reasoning, author, round, and evidence links.
-- Responsive three-panel workbench, Explorer links, contract source links, and
-  deployment-placeholder messaging.
+- Responsive three-panel workbench with Explorer and contract source links.
 
 ## Development
 
@@ -179,40 +178,24 @@ production build. Frontend tests cover form validation, contract-response
 normalization, mask/outcome helpers, StudioNet switch/add behavior, execution
 receipt checks, and read-only sample rendering.
 
-## Deployment placeholders and root checklist
+## Configuration and live deployment
 
 Configuration lives in [`src/config.ts`](./src/config.ts) and can be overridden
 with Vite environment variables documented in [`.env.example`](./.env.example).
 
-| Variable | Placeholder / default | Root action |
-| --- | --- | --- |
-| `VITE_CONTRACT_ADDRESS` | `0x0000000000000000000000000000000000000000` | Replace with the deployed StudioNet contract address |
-| `VITE_GENLAYER_RPC_URL` | `https://studio.genlayer.com/api` | Keep or override if the RPC endpoint changes |
-| `VITE_SOURCE_URL` | `https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console` | Replace with the published GitHub repository URL |
-| `VITE_SAMPLE_PROPOSAL_URL` | Derived from `VITE_SOURCE_URL` + `/main/examples/proposal.md` | Override if the default branch is not `main` |
-| `VITE_SAMPLE_EVIDENCE_1_URL` | Derived from `VITE_SOURCE_URL` + `/main/examples/evidence-1.md` | Override if needed |
-| `VITE_SAMPLE_EVIDENCE_2_URL` | Derived from `VITE_SOURCE_URL` + `/main/examples/evidence-2.md` | Override if needed |
-| `VITE_SAMPLE_EVIDENCE_3_URL` | Derived from `VITE_SOURCE_URL` + `/main/examples/evidence-3.md` | Override if needed |
+| Field | Value |
+| --- | --- |
+| Network | GenLayer StudioNet |
+| Contract | `0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E` |
+| Deploy transaction | `0x95085f693024c0aba928e78bedeac1a59e70942557534a432b32b1b9bd31bef7` |
+| Sample proposal | `prop-sample-002` |
+| Register transaction | `0x6223f9901c76322cd21bb08939ce35b951286c93f7ed2dea7b7002c0e8b26533` |
+| Verify transaction | `0xd5d9e5a54fce973d537a15ca880c758b5e46505b41695bb8b0bedddacda85969` |
+| Live result | `VERIFIED`, `supported_mask = 7`, contradicted `0`, insufficient `0`, `is_proposal_verified = true` |
 
-The zero address is treated as a deployment placeholder: reads show the
-bundled sample preview and write buttons are disabled. The GitHub owner
-placeholder is also clearly marked in `src/config.ts`, `package.json`,
-`.env.example`, `README.md`, and `SUBMISSION.md`.
-
-Suggested root publication sequence:
-
-1. Create the GitHub repository and push this directory.
-2. Deploy `contracts/proposal_factcheck_console.py` to StudioNet and record the
-   contract address and deploy transaction.
-3. Patch `VITE_CONTRACT_ADDRESS` and `VITE_SOURCE_URL` (or set them in the
-   Pages build environment). If the default branch is `master`, either rename
-   it to `main` or set the three `VITE_SAMPLE_*` overrides.
-4. Seed the live sample: register `prop-sample-001` with the sample proposal
-   URL, add the three claims with the three evidence URLs, and call
-   `verify_proposal("prop-sample-001")`.
-5. Run `npm ci && npm run check && npm run deploy`, then verify the published
-   page loads the sample without a wallet.
-6. Replace the placeholders in `SUBMISSION.md` and submit through Portal.
+All transaction hashes, claim reads, and live contract responses are captured
+in [`evidence/live.json`](./evidence/live.json). The published console reads
+`prop-sample-002` fresh from StudioNet without a wallet.
 
 ## Files
 
@@ -227,7 +210,7 @@ SUBMISSION.md                             Portal submission draft
 requirements.txt                          pinned Python test/lint dependencies
 gltest.config.yaml                        direct-mode network config
 package.json / package-lock.json          frontend dependencies and scripts
-.env.example                              documented deployment placeholders
+.env.example                              documented environment overrides
 ```
 
 ## Trust and security notes

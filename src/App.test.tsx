@@ -1,6 +1,14 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App'
+
+vi.mock('./config', async () => {
+  const actual = await vi.importActual<typeof import('./config')>('./config')
+  return {
+    ...actual,
+    CONTRACT_ADDRESS_CONFIGURED: false,
+  }
+})
 
 describe('DAO Proposal Fact-Check Console', () => {
   it('renders the read-only sample preview without a wallet', async () => {

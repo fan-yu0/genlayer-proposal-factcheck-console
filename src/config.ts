@@ -2,7 +2,7 @@ import type { ClaimForm, ProposalForm, ProposalRecord } from './types'
 
 export const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
 
-// Deployment placeholder: root replaces VITE_CONTRACT_ADDRESS after deployment.
+// Live StudioNet deployment; VITE_CONTRACT_ADDRESS can override it.
 export const CONTRACT_ADDRESS =
   import.meta.env.VITE_CONTRACT_ADDRESS ||
   '0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E'
@@ -14,7 +14,7 @@ export const GENLAYER_RPC_URL =
 export const EXPLORER_URL = 'https://explorer-studio.genlayer.com'
 export const CONTRACT_URL = EXPLORER_URL + '/address/' + CONTRACT_ADDRESS
 
-// Publication placeholder: root replaces VITE_SOURCE_URL with the published repo.
+// Published repository; VITE_SOURCE_URL can override it.
 export const SOURCE_URL =
   import.meta.env.VITE_SOURCE_URL ||
   'https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console'
