@@ -186,8 +186,8 @@ async function submitTransaction(
   })
   const heavyVerification = functionName === 'verify_proposal'
   const feeEstimate = await client.estimateTransactionFees({
-    leaderTimeunitsAllocation: heavyVerification ? 2000n : 500n,
-    validatorTimeunitsAllocation: heavyVerification ? 4000n : 1000n,
+    leaderTimeunitsAllocation: heavyVerification ? 600n : 500n,
+    validatorTimeunitsAllocation: 600n,
   })
   onPhase(
     'signing',

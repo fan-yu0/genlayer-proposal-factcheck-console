@@ -1,14 +1,14 @@
 # Evidence 2 — Independent security review
 
-**Supports claim 2:** "An independent security review will be completed and
-published before mainnet data is connected."
+**Supports claim 2:** "An independent security review was completed and
+published before mainnet data was connected."
 
 ## Review record
 
 - Reviewer: Harbor Audit
-- Review date: 2027-02-14
+- Review date: 2026-12-19
 - Scope: ingestion, indexer, API, and dashboard paths handling mainnet data
-- Report: https://audit.example.org/opengov-data-index-2027
+- Report: https://audit.example.org/opengov-data-index-2026-q4
 - Status: completed and published
 - Mainnet connection: enabled only after the report was published
 

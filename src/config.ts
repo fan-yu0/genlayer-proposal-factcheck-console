@@ -4,7 +4,8 @@ export const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000'
 
 // Deployment placeholder: root replaces VITE_CONTRACT_ADDRESS after deployment.
 export const CONTRACT_ADDRESS =
-  import.meta.env.VITE_CONTRACT_ADDRESS || ZERO_ADDRESS
+  import.meta.env.VITE_CONTRACT_ADDRESS ||
+  '0x3A054DD34fE38FBfa27fc2ff0D5D2cA56fBB512E'
 export const CONTRACT_ADDRESS_CONFIGURED =
   CONTRACT_ADDRESS.trim() !== '' &&
   CONTRACT_ADDRESS.trim().toLowerCase() !== ZERO_ADDRESS
@@ -16,7 +17,7 @@ export const CONTRACT_URL = EXPLORER_URL + '/address/' + CONTRACT_ADDRESS
 // Publication placeholder: root replaces VITE_SOURCE_URL with the published repo.
 export const SOURCE_URL =
   import.meta.env.VITE_SOURCE_URL ||
-  'https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console'
+  'https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console'
 export const CONTRACT_SOURCE_URL =
   SOURCE_URL + '/blob/main/contracts/proposal_factcheck_console.py'
 
@@ -25,7 +26,7 @@ const RAW_SOURCE_BASE = SOURCE_URL.replace(
   'https://raw.githubusercontent.com/',
 )
 
-export const SAMPLE_PROPOSAL_ID = 'prop-sample-001'
+export const SAMPLE_PROPOSAL_ID = 'prop-sample-002'
 export const SAMPLE_PROPOSAL_URL =
   import.meta.env.VITE_SAMPLE_PROPOSAL_URL ||
   RAW_SOURCE_BASE + '/main/examples/proposal.md'
@@ -44,22 +45,22 @@ export const POLICY_VERSION = 'proposal-factcheck-v1'
 
 export const SAMPLE_CLAIMS = [
   {
-    text: 'The team will publish an open-source repository and a live public dashboard for the index.',
+    text: 'The team published an open-source repository and a live public dashboard for the index in Q4 2026.',
     evidenceUrl: SAMPLE_EVIDENCE_URLS[0],
   },
   {
-    text: 'An independent security review will be completed and published before mainnet data is connected.',
+    text: 'An independent security review was completed and published before mainnet data was connected.',
     evidenceUrl: SAMPLE_EVIDENCE_URLS[1],
   },
   {
-    text: 'A quarterly transparency report will list the treasury address and actual spend breakdown.',
+    text: 'A Q4 2026 transparency report lists the treasury address and actual spend breakdown.',
     evidenceUrl: SAMPLE_EVIDENCE_URLS[2],
   },
 ] as const
 
 export const NEW_PROPOSAL: ProposalForm = {
-  proposalId: 'prop-2026-002',
-  title: 'Fund OpenGov Data Index',
+  proposalId: 'prop-2027-002',
+  title: 'Renew OpenGov Data Index for Q1 2027',
   proposalUrl: SAMPLE_PROPOSAL_URL,
 }
 
@@ -78,7 +79,7 @@ export const SAMPLE_CLAIM: ClaimForm = {
 export const SAMPLE_PROPOSAL_PREVIEW: ProposalRecord = {
   author: '0x000000000000000000000000000000000000dA0',
   proposalId: SAMPLE_PROPOSAL_ID,
-  title: 'Fund OpenGov Data Index — Q1 2027',
+  title: 'Renew OpenGov Data Index for Q1 2027',
   proposalUrl: SAMPLE_PROPOSAL_URL,
   claimCount: 3,
   state: 1,

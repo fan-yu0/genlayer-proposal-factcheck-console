@@ -3,10 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "description": "DAO Proposal Fact-Check Console - evidence-backed governance verification on GenLayer.",
-  "homepage": "https://REPLACE_WITH_GITHUB_OWNER.github.io/genlayer-proposal-factcheck-console/",
+  "homepage": "https://fan-yu0.github.io/genlayer-proposal-factcheck-console/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/REPLACE_WITH_GITHUB_OWNER/genlayer-proposal-factcheck-console.git"
+    "url": "https://github.com/Fan-Yu0/genlayer-proposal-factcheck-console.git"
   },
   "license": "MIT",
   "type": "module",
